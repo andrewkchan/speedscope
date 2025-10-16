@@ -60,7 +60,7 @@ export async function importJavaScriptSourceMapSymbolRemapper(
 
   return (frame: Frame) => {
     let fileMatches = false
-    if (contents?.file && contents?.file === frame.file) {
+    if (contents?.file && frame.file && frame.file.endsWith(contents?.file)) {
       fileMatches = true
     } else if (
       ('/' + frame.file?.replace(/\.[^/]*$/, '')).endsWith('/' + sourceMapFileNameWithoutExt)
